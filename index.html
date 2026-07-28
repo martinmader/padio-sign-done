@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Signatur abgeschlossen</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f6f6f5; --card: #fff; --ink: #1b1a19; --muted: #6c6763;
+    --line: #e4e1de; --ok: #1a7f4b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #171514; --card: #201d1c; --ink: #ecebe9; --muted: #a19b96;
+            --line: #302c2a; --ok: #4cbf84; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100dvh; display: grid; place-items: center; padding: 1.5rem;
+    background: var(--bg); color: var(--ink);
+    font: 16px/1.55 -apple-system, "Segoe UI", system-ui, sans-serif;
+  }
+  main {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 2rem 1.75rem; max-width: 26rem; width: 100%; text-align: center;
+  }
+  .icon {
+    width: 3.25rem; height: 3.25rem; margin: 0 auto 1rem; border-radius: 50%;
+    display: grid; place-items: center; background: color-mix(in srgb, var(--ok) 14%, transparent);
+  }
+  .icon svg { width: 1.75rem; height: 1.75rem; stroke: var(--ok); fill: none;
+              stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  h1 { font-size: 1.3rem; margin: 0 0 .5rem; letter-spacing: -.01em; }
+  p { margin: 0 0 .75rem; color: var(--muted); }
+  p:last-child { margin-bottom: 0; }
+  .detail {
+    margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--line);
+    font: .82rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: var(--muted); word-break: break-word;
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+  </div>
+  <h1 id="titel">Signatur abgeschlossen</h1>
+  <p id="text">Vielen Dank. Sie können dieses Fenster jetzt schließen.</p>
+  <p>Das Organ vor Ort sieht den Abschluss in der Anwendung.</p>
+  <div class="detail" id="detail" hidden></div>
+</main>
+
+<script>
+  // Inhalt ueber URL-Parameter uebersteuerbar: ?titel=…&text=…&detail=…
+  // Bewusst per textContent gesetzt (kein innerHTML): der Parameter kommt aus der URL und darf
+  // niemals als Markup interpretiert werden.
+  const p = new URLSearchParams(location.search);
+  const setze = (id, wert) => { if (wert) document.getElementById(id).textContent = wert; };
+  setze("titel", p.get("titel"));
+  setze("text", p.get("text"));
+  const detail = p.get("detail");
+  if (detail) {
+    const el = document.getElementById("detail");
+    el.textContent = detail;
+    el.hidden = false;
+  }
+  if (p.get("titel")) document.title = p.get("titel");
+</script>
+</body>
+</html>
